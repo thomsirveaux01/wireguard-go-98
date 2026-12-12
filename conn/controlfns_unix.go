@@ -1,4 +1,4 @@
-//go:build !windows && !linux && !wasm && !plan9 && !tamago && !haiku
+//go:build !windows && !linux && !wasm && !plan9 && !tamago
 
 /* SPDX-License-Identifier: MIT
  *

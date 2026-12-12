@@ -1,4 +1,4 @@
-//go:build wasm || plan9 || aix || solaris || illumos || haiku
+//go:build wasm || plan9 || aix || solaris || illumos
 
 /* SPDX-License-Identifier: MIT
  *
