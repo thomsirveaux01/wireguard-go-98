@@ -73,7 +73,13 @@ func init() {
 	var err error
 	UAPISecurityDescriptor, err = windows.SecurityDescriptorFromString("O:SYD:P(A;;GA;;;SY)(A;;GA;;;BA)S:(ML;;NWNRNX;;;HI)")
 	if err != nil {
-		panic(err)
+		// go98-patch (g98#101): Win2K HAS the export but rejects the SDDL
+		// string — the mandatory-label SACL is Vista-era syntax (measured
+		// 2026-12-18 on win2k-ts98: this init panicked with "The specified
+		// datatype is invalid", killing any binary importing ipc before main).
+		// nil is the documented fallback: namedpipe uses the RtlDefaultNpAcl
+		// default when no descriptor is set — the same path Win9x takes.
+		UAPISecurityDescriptor = nil
 	}
 }
 
